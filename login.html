@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Login</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <video autoplay muted loop id="bg-video">
+        <source src="hotel.mp4.mp4" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+
+    <div class="container">
+        <!-- Login Form -->
+        <div class="form-container" id="login-form">
+            <h2>Welcome Back</h2>
+            <p>Login to your account</p>
+            <div id="login-error" class="error-msg hidden">Invalid email or password!</div>
+            <form onsubmit="return false;">
+                <div class="input-group">
+                    <input type="text" id="login-email" required>
+                    <label for="login-email">Username / Email</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="login-password" required>
+                    <label for="login-password">Password</label>
+                </div>
+                <div class="options">
+                    <label><input type="checkbox"> Remember me</label>
+                    <a href="#" class="switch-btn" data-target="forgot-form">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn primary-btn">Login</button>
+                <p class="bottom-text">Don't have an account? <a href="#" class="switch-btn" data-target="register-form">Register</a></p>
+                <p class="bottom-text" style="margin-top: 10px;"><a href="#" class="switch-btn" data-target="admin-login-form" style="color: #ff9f43; text-decoration: underline;">Login as Admin</a></p>
+            </form>
+        </div>
+
+        <!-- Register Form -->
+        <div class="form-container hidden" id="register-form">
+            <h2>Create Account</h2>
+            <p>Join us today!</p>
+            <div id="reg-success" class="success-msg hidden">Registration Successful! Please login.</div>
+            <div id="reg-error" class="error-msg hidden"></div>
+            <form onsubmit="return false;">
+                <div class="input-group">
+                    <input type="text" id="reg-email" required>
+                    <label for="reg-email">Username / Email</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="reg-password" required>
+                    <label for="reg-password">Password</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="reg-confirm-password" required>
+                    <label for="reg-confirm-password">Confirm Password</label>
+                </div>
+                <div style="display: flex; gap: 15px;">
+                    <div class="input-group" style="flex: 1;">
+                        <input type="number" id="reg-age" required min="1">
+                        <label for="reg-age">Age</label>
+                    </div>
+                    <div class="input-group" style="flex: 2;">
+                        <input type="text" id="reg-dob" required>
+                        <label for="reg-dob">Birth Date</label>
+                    </div>
+                </div>
+                <button type="submit" class="btn primary-btn">Register</button>
+                <p class="bottom-text">Already have an account? <a href="#" class="switch-btn" data-target="login-form">Login</a></p>
+            </form>
+        </div>
+
+        <!-- Forgot Password Form -->
+        <div class="form-container hidden" id="forgot-form">
+            <h2>Reset Password</h2>
+            <p>Enter your email to receive a reset link.</p>
+            <form>
+                <div class="input-group">
+                    <input type="email" required>
+                    <label>Email</label>
+                </div>
+                <button type="submit" class="btn primary-btn">Send Link</button>
+                <p class="bottom-text">Remember your password? <a href="#" class="switch-btn" data-target="login-form">Login</a></p>
+            </form>
+        </div>
+
+        <!-- Admin Login Form -->
+        <div class="form-container hidden" id="admin-login-form">
+            <h2 style="color: #ff9f43;">Admin Portal</h2>
+            <p>Access the master dashboard</p>
+            <div id="admin-login-error" class="error-msg hidden">Invalid admin credentials!</div>
+            <form onsubmit="return false;">
+                <div class="input-group">
+                    <input type="text" id="admin-login-user" required>
+                    <label for="admin-login-user">Admin Username</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="admin-login-password" required>
+                    <label for="admin-login-password">Password</label>
+                </div>
+                <button type="submit" class="btn primary-btn" style="background: linear-gradient(135deg, #ff9f43, #ff6b6b);">Admin Login</button>
+                <p class="bottom-text">Are you a user? <a href="#" class="switch-btn" data-target="login-form">User Login</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Link to JS -->
+    <script src="script.js"></script>
+</body>
+</html>

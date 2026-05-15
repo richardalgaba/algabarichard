@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <video autoplay muted loop id="bg-video">
+        <source src="hotel.mp4.mp4" type="video/mp4">
+    </video>
+    
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <h2>MyApp</h2>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-btn active" data-view="dashboard-view">Dashboard</a></li>
+                <li><a href="#" class="nav-btn" data-view="profile-view">Profile</a></li>
+                <li><a href="#" class="nav-btn" data-view="settings-view">Settings</a></li>
+                <li><a href="#" class="nav-btn" data-view="inventory-view">Inventory</a></li>
+                <li id="market-nav-item"><a href="#" class="nav-btn" data-view="market-view" style="color: #4facfe;">Global Market</a></li>
+                <li id="admin-nav-item" class="hidden"><a href="#" class="nav-btn" data-view="admin-logs-view" style="color: #ff9f43;">Admin Logs</a></li>
+            </ul>
+            <button id="logout-btn" class="btn primary-btn logout-btn">Logout</button>
+        </nav>
+        
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <div id="dashboard-view" class="view-section active">
+                <header>
+                    <h1 id="welcome-message">Welcome, User!</h1>
+                    <p>Here is your overview for today.</p>
+                </header>
+                
+                <div class="cards-grid">
+                    <div class="dashboard-card">
+                        <h3>Recent Activity</h3>
+                        <p>No new activity to show.</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Statistics</h3>
+                        <p>You have 0 new notifications.</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>System Status</h3>
+                        <p>All systems operational.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inventory View -->
+            <div id="inventory-view" class="view-section hidden">
+                <header class="flex-header">
+                    <div>
+                        <h1>Inventory Management</h1>
+                        <p>Manage your products and stock levels.</p>
+                    </div>
+                    <div>
+                        <button class="btn cancel-btn" id="clear-inventory-btn" style="padding: 10px 20px; margin-right: 10px; border: 1px solid rgba(255,255,255,0.2);">Clear All</button>
+                        <button class="btn primary-btn" id="add-product-btn" style="padding: 10px 20px;">+ Add Product</button>
+                    </div>
+                </header>
+
+                <div class="cards-grid" style="margin-bottom: 30px;">
+                    <div class="dashboard-card">
+                        <h3>Total Products</h3>
+                        <p id="inv-total-products" class="stat-num">0</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Total Stock Value</h3>
+                        <p id="inv-total-value" class="stat-num">$0.00</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3 class="text-warning">Low Stock</h3>
+                        <p id="inv-low-stock" class="stat-num text-warning">0</p>
+                    </div>
+                </div>
+
+                <div class="table-toolbar">
+                    <input type="text" id="inventory-search" placeholder="Search products..." class="search-input">
+                    <select id="inventory-filter" class="filter-select">
+                        <option value="all">All Categories</option>
+                        <optgroup label="Computer Components">
+                            <option value="CPU">CPU</option>
+                            <option value="Motherboard">Motherboard</option>
+                            <option value="RAM">RAM</option>
+                            <option value="GPU">GPU</option>
+                            <option value="SSD">SSD</option>
+                            <option value="HDD">HDD</option>
+                            <option value="PSU">PSU</option>
+                        </optgroup>
+                        <optgroup label="Networking Components">
+                            <option value="Router">Router</option>
+                            <option value="Switch">Switch</option>
+                            <option value="Modem">Modem</option>
+                            <option value="Access Point">Access Point</option>
+                            <option value="Network Cable">Network Cable</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table id="inventory-table">
+                        <thead>
+                            <tr>
+                                <th data-sort="id">ID ↕</th>
+                                <th data-sort="name">Product Name ↕</th>
+                                <th data-sort="category">Category ↕</th>
+                                <th data-sort="price">Price ↕</th>
+                                <th data-sort="quantity">Stock ↕</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-tbody">
+                            <!-- Rows go here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Other Views (Placeholders) -->
+            <div id="profile-view" class="view-section hidden">
+                <header><h1>Profile</h1><p>Your profile details.</p></header>
+            </div>
+            <div id="settings-view" class="view-section hidden">
+                <header><h1>Settings</h1><p>Application settings.</p></header>
+            </div>
+
+            <!-- Admin Logs View -->
+            <div id="admin-logs-view" class="view-section hidden">
+                <header class="flex-header">
+                    <div>
+                        <h1 style="color: #ff9f43;">Admin Audit Logs</h1>
+                        <p>Track all user activities in the inventory system.</p>
+                    </div>
+                </header>
+
+                <div class="table-toolbar">
+                    <input type="text" id="admin-search" placeholder="Search by user or item..." class="search-input">
+                    <button class="btn cancel-btn" id="clear-logs-btn" style="padding: 10px 20px; border: 1px solid rgba(255,255,255,0.2);">Clear Logs</button>
+                </div>
+
+                <div class="table-container">
+                    <table id="admin-logs-table">
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>User</th>
+                                <th>Action</th>
+                                <th>Item Name</th>
+                                <th>Supplier</th>
+                                <th>Amount / Qty</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-logs-tbody">
+                            <!-- Rows go here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        <!-- Market View -->
+        <div id="market-view" class="view-section hidden">
+            <header>
+                <h2>Global Market</h2>
+                <p style="color: rgba(255,255,255,0.7); font-size: 0.9em;">Buy items listed by other users.</p>
+            </header>
+            <div class="content-wrapper">
+                <div class="table-toolbar">
+                    <input type="text" id="market-search" placeholder="Search market..." class="search-input">
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Item & Seller</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="market-tbody">
+                            <!-- Market rows populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="product-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="modal-title">Add Product</h2>
+            <form id="product-form" onsubmit="return false;">
+                <input type="hidden" id="prod-id">
+                <div class="input-group" style="margin-bottom: 20px;">
+                    <select id="prod-main-category" class="filter-select" style="width: 100%; padding: 15px; border-radius: 10px; background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.1); appearance: none;" required>
+                        <option value="" disabled selected>Select Main Category</option>
+                        <option value="Computer Component" style="background:#2c3e50;">Computer Component</option>
+                        <option value="Networking Component" style="background:#2c3e50;">Networking Component</option>
+                    </select>
+                </div>
+                <div class="input-group" style="margin-bottom: 20px;">
+                    <select id="prod-category" class="filter-select" style="width: 100%; padding: 15px; border-radius: 10px; background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.1); appearance: none;" required disabled>
+                        <option value="" disabled selected>Select Specific Part</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 15px;">
+                    <div class="input-group" style="flex: 1;">
+                        <input type="number" id="prod-price" step="0.01" required min="0">
+                        <label for="prod-price">Price ($)</label>
+                    </div>
+                    <div class="input-group" style="flex: 1;">
+                        <input type="number" id="prod-quantity" required min="0">
+                        <label for="prod-quantity">Initial Qty</label>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="prod-supplier" required>
+                    <label for="prod-supplier">Supplier</label>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn cancel-btn" id="close-modal-btn">Cancel</button>
+                    <button type="submit" class="btn primary-btn" style="padding: 10px 20px;">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Stock Adjustment Modal -->
+    <div id="stock-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Adjust Stock: <span id="stock-prod-name" style="color: #4facfe;"></span></h2>
+            <form id="stock-form" onsubmit="return false;">
+                <input type="hidden" id="stock-prod-id">
+                <div class="options" style="margin-bottom: 20px; display: flex; justify-content: flex-start; gap: 20px;">
+                    <label><input type="radio" name="stock-type" value="in" checked> Stock IN (+)</label>
+                    <label><input type="radio" name="stock-type" value="out"> Stock OUT (-)</label>
+                </div>
+                <div class="input-group">
+                    <input type="number" id="stock-amount" required min="1">
+                    <label for="stock-amount">Amount</label>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn cancel-btn" id="close-stock-btn">Cancel</button>
+                    <button type="submit" class="btn primary-btn" style="padding: 10px 20px;">Confirm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Buy Modal -->
+    <div class="modal hidden" id="buy-modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <h2 id="buy-modal-title">Buy Product</h2>
+            <form id="buy-form" onsubmit="return false;">
+                <input type="hidden" id="buy-prod-id">
+                <p style="margin-bottom: 10px;">Buying: <strong id="buy-prod-name"></strong></p>
+                <p style="margin-bottom: 15px;">From Seller: <strong id="buy-prod-seller" style="color: #ff9f43;"></strong></p>
+                <div class="input-group">
+                    <input type="number" id="buy-amount" min="1" required>
+                    <label for="buy-amount">Quantity to Buy</label>
+                </div>
+                <div style="display: flex; gap: 15px; margin-top: 20px;">
+                    <button type="submit" class="btn primary-btn" style="flex: 1; background: linear-gradient(135deg, #00b09b, #96c93d);">Confirm Buy</button>
+                    <button type="button" class="btn secondary-btn" id="close-buy-btn" style="flex: 1;">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Link to JS -->
+    <script src="script.js"></script>
+</body>
+</html>
