@@ -219,7 +219,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Stats Elements
     const elTotalProducts = document.getElementById('inv-total-products');
     const elTotalValue = document.getElementById('inv-total-value');
-    const elLowStock = document.getElementById('inv-low-stock');
+    const elTotalKeep = document.getElementById('inv-total-keep');
+    const elTotalSale = document.getElementById('inv-total-sale');
     const elOutStock = document.getElementById('inv-out-stock');
 
     function saveInventory() {
@@ -236,7 +237,8 @@ document.addEventListener('DOMContentLoaded', () => {
         inventoryTbody.innerHTML = '';
         
         let totalValue = 0;
-        let lowStock = 0;
+        let totalKeep = 0;
+        let totalSale = 0;
 
         const currentUser = localStorage.getItem('currentUser') || 'Unknown';
 
@@ -246,7 +248,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (product.owner !== currentUser && currentUser !== 'Admin Richard') return;
 
             totalValue += (product.price * product.quantity);
-            if (product.quantity < 10 && product.quantity > 0) lowStock++;
             
             // Filter logic
             if (filterCategory !== 'all' && product.category !== filterCategory) {
@@ -268,6 +269,26 @@ document.addEventListener('DOMContentLoaded', () => {
                 stockClass = 'text-warning';
             }
 
+            let actionButtons = '';
+            if (currentUser === 'Admin Richard') {
+                if (product.purpose === 'To Keep') {
+                    actionButtons = `
+                        <span style="color: #f39c12; font-size: 0.9em; margin-right: 10px; font-weight: bold;">To Keep</span>
+                        <button class="action-btn btn-delete" onclick="deleteProduct(${product.id})">Del</button>
+                    `;
+                } else {
+                    actionButtons = `
+                        <button class="action-btn" style="background: ${product.approved ? '#96c93d' : '#f39c12'}; color: white;" onclick="approveProduct(${product.id})">${product.approved ? 'Approved' : 'Approve'}</button>
+                        <button class="action-btn btn-delete" onclick="deleteProduct(${product.id})">Del</button>
+                    `;
+                }
+            } else {
+                actionButtons = `
+                    <button class="action-btn btn-edit" onclick="editProduct(${product.id})">Edit</button>
+                    <button class="action-btn btn-delete" onclick="deleteProduct(${product.id})">Del</button>
+                `;
+            }
+
             tr.innerHTML = `
                 <td>#${product.id}</td>
                 <td><strong>${product.name}</strong><br><small style="color:rgba(255,255,255,0.5)">${product.supplier}</small></td>
@@ -275,17 +296,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 <td>$${parseFloat(product.price).toFixed(2)}</td>
                 <td class="${stockClass}">${stockText}</td>
                 <td>
-                    <button class="action-btn btn-stock" onclick="openStockModal(${product.id})">Stock</button>
-                    <button class="action-btn btn-edit" onclick="editProduct(${product.id})">Edit</button>
-                    <button class="action-btn btn-delete" onclick="deleteProduct(${product.id})">Del</button>
+                    ${actionButtons}
                 </td>
             `;
             inventoryTbody.innerHTML += tr.outerHTML;
+            
+            if (product.purpose === 'To Keep') {
+                totalKeep++;
+            } else {
+                totalSale++;
+            }
         });
 
         if(elTotalProducts) elTotalProducts.textContent = document.querySelectorAll('#inventory-tbody tr').length;
+        if(elTotalKeep) elTotalKeep.textContent = totalKeep;
+        if(elTotalSale) elTotalSale.textContent = totalSale;
         if(elTotalValue) elTotalValue.textContent = `$${totalValue.toLocaleString('en-US', {minimumFractionDigits: 2})}`;
-        if(elLowStock) elLowStock.textContent = lowStock;
     }
 
     // Render Market View
@@ -300,6 +326,8 @@ document.addEventListener('DOMContentLoaded', () => {
             // Don't show own items in market, and don't show items with 0 stock
             if (product.owner === currentUser) return;
             if (product.quantity <= 0) return;
+            if (!product.approved) return;
+            if (product.purpose === 'To Keep') return;
 
             if (searchTerm && !product.name.toLowerCase().includes(searchTerm) && !product.category.toLowerCase().includes(searchTerm)) {
                 return;
@@ -375,6 +403,13 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('prod-quantity').value = product.quantity;
         document.getElementById('prod-supplier').value = product.supplier;
         
+        const purposeRadios = document.querySelectorAll('input[name="prod-purpose"]');
+        purposeRadios.forEach(radio => {
+            if (radio.value === (product.purpose || 'For Sale')) {
+                radio.checked = true;
+            }
+        });
+        
         document.getElementById('modal-title').textContent = 'Edit Product';
         productModal.classList.remove('hidden');
     };
@@ -390,11 +425,22 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    window.approveProduct = function(id) {
+        const product = inventory.find(p => p.id == id);
+        if(!product) return;
+        product.approved = !product.approved;
+        saveInventory();
+        logActivity(product.approved ? 'Approved Product' : 'Unapproved Product', {name: product.name, supplier: product.supplier, amountQty: `Market Status changed`});
+    };
+
     // Modal Event Listeners
     if (addProductBtn) {
         addProductBtn.addEventListener('click', () => {
             document.getElementById('product-form').reset();
             document.getElementById('prod-id').value = '';
+            
+            const defaultPurpose = document.querySelector('input[name="prod-purpose"][value="For Sale"]');
+            if(defaultPurpose) defaultPurpose.checked = true;
             
             const subCatSelect = document.getElementById('prod-category');
             if (subCatSelect) {
@@ -434,6 +480,7 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         const id = document.getElementById('prod-id').value;
         const selectedCategory = document.getElementById('prod-category').value;
+        const selectedPurpose = document.querySelector('input[name="prod-purpose"]:checked')?.value || 'For Sale';
         const product = {
             id: id ? parseInt(id) : Date.now(), // Generate simple ID
             name: selectedCategory, // Use category as name
@@ -441,13 +488,16 @@ document.addEventListener('DOMContentLoaded', () => {
             price: parseFloat(document.getElementById('prod-price').value),
             quantity: parseInt(document.getElementById('prod-quantity').value),
             supplier: document.getElementById('prod-supplier').value,
-            owner: localStorage.getItem('currentUser') || 'Unknown'
+            owner: localStorage.getItem('currentUser') || 'Unknown',
+            purpose: selectedPurpose,
+            approved: false
         };
 
         if (id) {
             // Edit
             const index = inventory.findIndex(p => p.id == id);
             if(index !== -1) {
+                product.approved = inventory[index].approved; // Preserve approval status
                 inventory[index] = product;
                 logActivity('Edited Product', {name: product.name, supplier: product.supplier, amountQty: `$${product.price} / ${product.quantity} qty`});
             }

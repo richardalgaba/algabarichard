@@ -71,12 +71,16 @@
                         <p id="inv-total-products" class="stat-num">0</p>
                     </div>
                     <div class="dashboard-card">
-                        <h3>Total Stock Value</h3>
-                        <p id="inv-total-value" class="stat-num">$0.00</p>
+                        <h3 style="color: #f39c12;">Items to Keep</h3>
+                        <p id="inv-total-keep" class="stat-num" style="color: #f39c12;">0</p>
                     </div>
                     <div class="dashboard-card">
-                        <h3 class="text-warning">Low Stock</h3>
-                        <p id="inv-low-stock" class="stat-num text-warning">0</p>
+                        <h3 style="color: #96c93d;">Items for Sale</h3>
+                        <p id="inv-total-sale" class="stat-num" style="color: #96c93d;">0</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Total Stock Value</h3>
+                        <p id="inv-total-value" class="stat-num">$0.00</p>
                     </div>
                 </div>
 
@@ -225,6 +229,10 @@
                 <div class="input-group">
                     <input type="text" id="prod-supplier" required>
                     <label for="prod-supplier">Supplier</label>
+                </div>
+                <div class="options" style="margin-bottom: 20px; display: flex; justify-content: flex-start; gap: 20px; color: white;">
+                    <label><input type="radio" name="prod-purpose" value="For Sale" checked> For Sale</label>
+                    <label><input type="radio" name="prod-purpose" value="To Keep"> To Keep</label>
                 </div>
                 <div class="modal-actions">
                     <button type="button" class="btn cancel-btn" id="close-modal-btn">Cancel</button>
