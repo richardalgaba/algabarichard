@@ -1,290 +1,2420 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <!-- Link to CSS -->
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <video autoplay muted loop id="bg-video">
-        <source src="hotel.mp4.mp4" type="video/mp4">
-    </video>
-    
-    <div class="dashboard-container">
-        <nav class="sidebar">
-            <h2>MyApp</h2>
-            <ul class="nav-links">
-                <li><a href="#" class="nav-btn active" data-view="dashboard-view">Dashboard</a></li>
-                <li><a href="#" class="nav-btn" data-view="profile-view">Profile</a></li>
-                <li><a href="#" class="nav-btn" data-view="settings-view">Settings</a></li>
-                <li><a href="#" class="nav-btn" data-view="inventory-view">Inventory</a></li>
-                <li id="market-nav-item"><a href="#" class="nav-btn" data-view="market-view" style="color: #4facfe;">Global Market</a></li>
-                <li id="admin-nav-item" class="hidden"><a href="#" class="nav-btn" data-view="admin-logs-view" style="color: #ff9f43;">Admin Logs</a></li>
-            </ul>
-            <button id="logout-btn" class="btn primary-btn logout-btn">Logout</button>
-        </nav>
-        
-        <main class="main-content">
-            <!-- Dashboard View -->
-            <div id="dashboard-view" class="view-section active">
-                <header>
-                    <h1 id="welcome-message">Welcome, User!</h1>
-                    <p>Here is your overview for today.</p>
-                </header>
-                
-                <div class="cards-grid">
-                    <div class="dashboard-card">
-                        <h3>Recent Activity</h3>
-                        <p>No new activity to show.</p>
-                    </div>
-                    <div class="dashboard-card">
-                        <h3>Statistics</h3>
-                        <p>You have 0 new notifications.</p>
-                    </div>
-                    <div class="dashboard-card">
-                        <h3>System Status</h3>
-                        <p>All systems operational.</p>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Dashboard</title>
+        <!-- Google Fonts -->
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <!-- Link to CSS -->
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <video autoplay muted loop id="bg-video">
+            <source src="ai.mp4" type="video/mp4" />
+        </video>
+
+        <div class="dashboard-container">
+            <nav class="sidebar">
+                <h2>MyApp</h2>
+                <ul class="nav-links">
+                    <li>
+                        <a
+                            href="#"
+                            class="nav-btn active"
+                            data-view="dashboard-view"
+                            >Dashboard</a
+                        >
+                    </li>
+                    <li>
+                        <a href="#" class="nav-btn" data-view="profile-view"
+                            >Profile</a
+                        >
+                    </li>
+                    <li>
+                        <a href="#" class="nav-btn" data-view="settings-view"
+                            >Settings</a
+                        >
+                    </li>
+                    <li>
+                        <a href="#" class="nav-btn" data-view="inventory-view"
+                            >🖥️ PC Parts</a
+                        >
+                    </li>
+                    <li id="market-nav-item">
+                        <a
+                            href="#"
+                            class="nav-btn"
+                            data-view="market-view"
+                            style="color: #4facfe"
+                            >Global Market</a
+                        >
+                    </li>
+                    <li id="admin-nav-item" class="hidden">
+                        <a
+                            href="#"
+                            class="nav-btn"
+                            data-view="admin-logs-view"
+                            style="color: #ff9f43"
+                            >Admin Logs</a
+                        >
+                    </li>
+                </ul>
+                <button id="logout-btn" class="btn primary-btn logout-btn">
+                    Logout
+                </button>
+            </nav>
+
+            <main class="main-content">
+                <!-- Dashboard View -->
+                <div id="dashboard-view" class="view-section active">
+                    <header>
+                        <h1 id="welcome-message">Welcome, User!</h1>
+                        <p>Here is your overview for today.</p>
+                    </header>
+
+                    <div class="cards-grid">
+                        <div class="dashboard-card">
+                            <h3>Recent Activity</h3>
+                            <p>No new activity to show.</p>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3>Statistics</h3>
+                            <p>You have 0 new notifications.</p>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3>System Status</h3>
+                            <p>All systems operational.</p>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Inventory View -->
-            <div id="inventory-view" class="view-section hidden">
-                <header class="flex-header">
+                <!-- Inventory View -->
+                <div id="inventory-view" class="view-section hidden">
+                    <header class="flex-header">
+                        <div>
+                            <h1 style="font-size: 1.4rem; line-height: 1.2">
+                                🖥️ PC Parts Buy &amp; Sell
+                            </h1>
+                            <p style="margin-top: 4px">
+                                Track, manage, and list your computer
+                                components.
+                            </p>
+                        </div>
+                        <div>
+                            <button
+                                class="btn cancel-btn"
+                                id="clear-inventory-btn"
+                                style="
+                                    padding: 10px 20px;
+                                    margin-right: 10px;
+                                    border: 1px solid rgba(255, 255, 255, 0.2);
+                                "
+                            >
+                                Clear All
+                            </button>
+                            <button
+                                class="btn primary-btn"
+                                id="add-product-btn"
+                                style="padding: 10px 20px"
+                            >
+                                + Add Product
+                            </button>
+                        </div>
+                    </header>
+
+                    <div class="cards-grid-compact" style="margin-bottom: 30px">
+                        <div class="dashboard-card">
+                            <h3>Total Products</h3>
+                            <p id="inv-total-products" class="stat-num">0</p>
+                        </div>
+                        <div
+                            class="dashboard-card stat-card-clickable"
+                            onclick="openPurposeModal('To Keep')"
+                            style="cursor: pointer"
+                        >
+                            <h3 style="color: #f39c12">Items to Keep</h3>
+                            <p
+                                id="inv-total-keep"
+                                class="stat-num"
+                                style="color: #f39c12"
+                            >
+                                0
+                            </p>
+                            <div
+                                style="
+                                    margin-top: 8px;
+                                    padding-top: 8px;
+                                    border-top: 1px solid
+                                        rgba(255, 255, 255, 0.08);
+                                    color: rgba(255, 255, 255, 0.4);
+                                    font-size: 0.72rem;
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 4px;
+                                "
+                            >
+                                👁️ Click to view items
+                            </div>
+                        </div>
+                        <div
+                            class="dashboard-card stat-card-clickable"
+                            onclick="openPurposeModal('For Sale')"
+                            style="cursor: pointer"
+                        >
+                            <h3 style="color: #96c93d">Items for Sale</h3>
+                            <p
+                                id="inv-total-sale"
+                                class="stat-num"
+                                style="color: #96c93d"
+                            >
+                                0
+                            </p>
+                            <div
+                                style="
+                                    margin-top: 8px;
+                                    padding-top: 8px;
+                                    border-top: 1px solid
+                                        rgba(255, 255, 255, 0.08);
+                                    color: rgba(255, 255, 255, 0.4);
+                                    font-size: 0.72rem;
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 4px;
+                                "
+                            >
+                                👁️ Click to view items
+                            </div>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3>Total Stock Value</h3>
+                            <p id="inv-total-value" class="stat-num">$0.00</p>
+                        </div>
+                    </div>
+
+                    <div class="table-toolbar">
+                        <input
+                            type="text"
+                            id="inventory-search"
+                            placeholder="Search products..."
+                            class="search-input"
+                        />
+                        <select id="inventory-filter" class="filter-select">
+                            <option value="all">All Categories</option>
+                            <optgroup label="⚙️ Core Components">
+                                <option value="CPU">CPU (Processor)</option>
+                                <option value="Motherboard">Motherboard</option>
+                                <option value="RAM">RAM</option>
+                                <option value="GPU">GPU (Graphics Card)</option>
+                                <option value="PSU">PSU (Power Supply)</option>
+                                <option value="Computer Case">
+                                    Computer Case
+                                </option>
+                            </optgroup>
+                            <optgroup label="💾 Storage Devices">
+                                <option value="SATA SSD">SATA SSD</option>
+                                <option value="M.2 NVMe SSD">
+                                    M.2 NVMe SSD
+                                </option>
+                                <option value="HDD">HDD</option>
+                                <option value="External Storage">
+                                    External Storage
+                                </option>
+                            </optgroup>
+                            <optgroup label="🖥️ Peripherals">
+                                <option value="Monitor">Monitor</option>
+                                <option value="Keyboard">Keyboard</option>
+                                <option value="Mouse">Mouse</option>
+                                <option value="Headset">Headset</option>
+                                <option value="Speakers">Speakers</option>
+                            </optgroup>
+                            <optgroup label="🔧 Accessories">
+                                <option value="CPU Cooler">CPU Cooler</option>
+                                <option value="Case Fan">Case Fan</option>
+                                <option value="Cable &amp; Adapter">
+                                    Cable &amp; Adapter
+                                </option>
+                                <option value="Thermal Paste">
+                                    Thermal Paste
+                                </option>
+                                <option value="Network Device">
+                                    Network Device
+                                </option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="table-container">
+                        <table id="inventory-table">
+                            <thead>
+                                <tr>
+                                    <th data-sort="id">ID ↕</th>
+                                    <th data-sort="owner">User</th>
+                                    <th data-sort="name">Product Name ↕</th>
+                                    <th data-sort="category">Category ↕</th>
+                                    <th
+                                        data-sort="costPrice"
+                                        style="color: rgba(255, 200, 100, 0.85)"
+                                    >
+                                        Cost ↕
+                                    </th>
+                                    <th
+                                        data-sort="price"
+                                        style="color: #96c93d"
+                                    >
+                                        Price ↕
+                                    </th>
+                                    <th data-sort="quantity">Stock ↕</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-tbody">
+                                <!-- Rows go here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Other Views (Placeholders) -->
+                <div id="profile-view" class="view-section hidden">
+                    <header>
+                        <h1>👤 My Profile</h1>
+                        <p>Your account and seller information.</p>
+                    </header>
+                    <div id="profile-content" style="margin-top: 24px"></div>
+                </div>
+                <div id="settings-view" class="view-section hidden">
+                    <header style="margin-bottom: 30px">
+                        <h1>⚙️ Settings</h1>
+                        <p>Customize your MyApp experience.</p>
+                    </header>
+
+                    <!-- GENERAL SETTINGS -->
+                    <div class="settings-section">
+                        <div class="settings-section-title">
+                            🌐 General Settings
+                        </div>
+
+                        <!-- App Name -->
+                        <div class="settings-row">
+                            <div class="settings-label">
+                                <span class="settings-label-title"
+                                    >App Name</span
+                                >
+                                <span class="settings-label-sub"
+                                    >Change the display name of the app</span
+                                >
+                            </div>
+                            <div class="settings-control">
+                                <div style="display: flex; gap: 10px">
+                                    <input
+                                        type="text"
+                                        id="setting-app-name"
+                                        class="settings-input"
+                                        placeholder="MyApp"
+                                    />
+                                    <button
+                                        class="btn primary-btn"
+                                        style="
+                                            padding: 10px 18px;
+                                            font-size: 0.9rem;
+                                        "
+                                        onclick="applyAppName()"
+                                    >
+                                        Apply
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Language -->
+                        <div class="settings-row">
+                            <div class="settings-label">
+                                <span class="settings-label-title"
+                                    >Language</span
+                                >
+                                <span class="settings-label-sub"
+                                    >Choose interface language</span
+                                >
+                            </div>
+                            <div class="settings-control">
+                                <div class="lang-toggle">
+                                    <button
+                                        class="lang-btn active"
+                                        id="lang-en"
+                                        onclick="setLanguage('en')"
+                                    >
+                                        🇺🇸 English
+                                    </button>
+                                    <button
+                                        class="lang-btn"
+                                        id="lang-fil"
+                                        onclick="setLanguage('fil')"
+                                    >
+                                        🇵🇭 Filipino
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Time Zone -->
+                        <div class="settings-row">
+                            <div class="settings-label">
+                                <span class="settings-label-title"
+                                    >Time Zone</span
+                                >
+                                <span class="settings-label-sub"
+                                    >Set your local time zone</span
+                                >
+                            </div>
+                            <div class="settings-control">
+                                <select
+                                    id="setting-timezone"
+                                    class="settings-select"
+                                    onchange="saveSettings()"
+                                >
+                                    <option value="Asia/Manila">
+                                        (UTC+8) Manila / Philippines
+                                    </option>
+                                    <option value="America/New_York">
+                                        (UTC-5) New York
+                                    </option>
+                                    <option value="America/Los_Angeles">
+                                        (UTC-8) Los Angeles
+                                    </option>
+                                    <option value="Europe/London">
+                                        (UTC+0) London
+                                    </option>
+                                    <option value="Europe/Paris">
+                                        (UTC+1) Paris
+                                    </option>
+                                    <option value="Asia/Tokyo">
+                                        (UTC+9) Tokyo
+                                    </option>
+                                    <option value="Asia/Singapore">
+                                        (UTC+8) Singapore
+                                    </option>
+                                    <option value="Australia/Sydney">
+                                        (UTC+10) Sydney
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Date Format -->
+                        <div class="settings-row">
+                            <div class="settings-label">
+                                <span class="settings-label-title"
+                                    >Date &amp; Time Format</span
+                                >
+                                <span class="settings-label-sub"
+                                    >How dates are displayed</span
+                                >
+                            </div>
+                            <div class="settings-control">
+                                <select
+                                    id="setting-dateformat"
+                                    class="settings-select"
+                                    onchange="
+                                        saveSettings();
+                                        previewDateTime();
+                                    "
+                                >
+                                    <option value="MM/DD/YYYY">
+                                        MM/DD/YYYY — 12-hour
+                                    </option>
+                                    <option value="DD/MM/YYYY">
+                                        DD/MM/YYYY — 12-hour
+                                    </option>
+                                    <option value="YYYY-MM-DD">
+                                        YYYY-MM-DD — 24-hour
+                                    </option>
+                                    <option value="long">
+                                        Long Format (e.g. June 5, 2025)
+                                    </option>
+                                </select>
+                                <div
+                                    id="datetime-preview"
+                                    style="
+                                        margin-top: 8px;
+                                        font-size: 0.82rem;
+                                        color: #4facfe;
+                                        opacity: 0.85;
+                                    "
+                                ></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- THEME SETTINGS -->
+                    <div class="settings-section">
+                        <div class="settings-section-title">
+                            🎨 Theme &amp; Appearance
+                        </div>
+
+                        <!-- Theme Mode -->
+                        <div class="settings-row">
+                            <div class="settings-label">
+                                <span class="settings-label-title"
+                                    >Theme Mode</span
+                                >
+                                <span class="settings-label-sub"
+                                    >Choose your preferred look</span
+                                >
+                            </div>
+                            <div class="settings-control">
+                                <div class="theme-cards">
+                                    <div
+                                        class="theme-card"
+                                        id="theme-dark"
+                                        onclick="setTheme('dark')"
+                                    >
+                                        <div
+                                            class="theme-preview"
+                                            style="
+                                                background: linear-gradient(
+                                                    135deg,
+                                                    #0f0c29,
+                                                    #302b63,
+                                                    #24243e
+                                                );
+                                            "
+                                        ></div>
+                                        <span>🌙 Dark</span>
+                                    </div>
+                                    <div
+                                        class="theme-card"
+                                        id="theme-light"
+                                        onclick="setTheme('light')"
+                                    >
+                                        <div
+                                            class="theme-preview"
+                                            style="
+                                                background: linear-gradient(
+                                                    135deg,
+                                                    #e0eafc,
+                                                    #cfdef3
+                                                );
+                                            "
+                                        ></div>
+                                        <span>☀️ Light</span>
+                                    </div>
+                                    <div
+                                        class="theme-card"
+                                        id="theme-custom"
+                                        onclick="setTheme('custom')"
+                                    >
+                                        <div
+                                            class="theme-preview"
+                                            style="
+                                                background: linear-gradient(
+                                                    135deg,
+                                                    #4facfe,
+                                                    #a855f7
+                                                );
+                                            "
+                                        ></div>
+                                        <span>✨ Custom</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Custom Color (shown only on custom) -->
+                        <div
+                            class="settings-row"
+                            id="custom-color-row"
+                            style="display: none"
+                        >
+                            <div class="settings-label">
+                                <span class="settings-label-title"
+                                    >Accent Color</span
+                                >
+                                <span class="settings-label-sub"
+                                    >Pick your custom accent color</span
+                                >
+                            </div>
+                            <div
+                                class="settings-control"
+                                style="
+                                    display: flex;
+                                    gap: 15px;
+                                    align-items: center;
+                                    flex-wrap: wrap;
+                                "
+                            >
+                                <div
+                                    class="color-preset"
+                                    style="background: #4facfe"
+                                    onclick="setAccent('#4facfe')"
+                                    title="Blue"
+                                ></div>
+                                <div
+                                    class="color-preset"
+                                    style="background: #a855f7"
+                                    onclick="setAccent('#a855f7')"
+                                    title="Purple"
+                                ></div>
+                                <div
+                                    class="color-preset"
+                                    style="background: #00f2fe"
+                                    onclick="setAccent('#00f2fe')"
+                                    title="Cyan"
+                                ></div>
+                                <div
+                                    class="color-preset"
+                                    style="background: #96c93d"
+                                    onclick="setAccent('#96c93d')"
+                                    title="Green"
+                                ></div>
+                                <div
+                                    class="color-preset"
+                                    style="background: #ff9f43"
+                                    onclick="setAccent('#ff9f43')"
+                                    title="Orange"
+                                ></div>
+                                <div
+                                    class="color-preset"
+                                    style="background: #ff6b6b"
+                                    onclick="setAccent('#ff6b6b')"
+                                    title="Red"
+                                ></div>
+                                <input
+                                    type="color"
+                                    id="custom-color-picker"
+                                    value="#4facfe"
+                                    oninput="setAccent(this.value)"
+                                    style="
+                                        width: 42px;
+                                        height: 42px;
+                                        border: none;
+                                        background: none;
+                                        cursor: pointer;
+                                        border-radius: 50%;
+                                        padding: 0;
+                                    "
+                                    title="Custom Color"
+                                />
+                            </div>
+                        </div>
+
+                        <!-- Blur / Transparency -->
+                        <div class="settings-row">
+                            <div class="settings-label">
+                                <span class="settings-label-title"
+                                    >Glass Blur</span
+                                >
+                                <span class="settings-label-sub"
+                                    >Adjust backdrop blur level</span
+                                >
+                            </div>
+                            <div class="settings-control">
+                                <div
+                                    style="
+                                        display: flex;
+                                        align-items: center;
+                                        gap: 12px;
+                                    "
+                                >
+                                    <span
+                                        style="font-size: 0.8rem; opacity: 0.6"
+                                        >Low</span
+                                    >
+                                    <input
+                                        type="range"
+                                        id="blur-slider"
+                                        min="0"
+                                        max="40"
+                                        value="20"
+                                        class="settings-slider"
+                                        oninput="applyBlur(this.value)"
+                                    />
+                                    <span
+                                        style="font-size: 0.8rem; opacity: 0.6"
+                                        >High</span
+                                    >
+                                    <span
+                                        id="blur-value"
+                                        style="
+                                            color: #4facfe;
+                                            font-weight: 600;
+                                            min-width: 35px;
+                                        "
+                                        >20px</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Transparency -->
+                        <div class="settings-row">
+                            <div class="settings-label">
+                                <span class="settings-label-title"
+                                    >Panel Transparency</span
+                                >
+                                <span class="settings-label-sub"
+                                    >Adjust glass panel opacity</span
+                                >
+                            </div>
+                            <div class="settings-control">
+                                <div
+                                    style="
+                                        display: flex;
+                                        align-items: center;
+                                        gap: 12px;
+                                    "
+                                >
+                                    <span
+                                        style="font-size: 0.8rem; opacity: 0.6"
+                                        >Clear</span
+                                    >
+                                    <input
+                                        type="range"
+                                        id="opacity-slider"
+                                        min="5"
+                                        max="40"
+                                        value="10"
+                                        class="settings-slider"
+                                        oninput="applyOpacity(this.value)"
+                                    />
+                                    <span
+                                        style="font-size: 0.8rem; opacity: 0.6"
+                                        >Solid</span
+                                    >
+                                    <span
+                                        id="opacity-value"
+                                        style="
+                                            color: #4facfe;
+                                            font-weight: 600;
+                                            min-width: 35px;
+                                        "
+                                        >10%</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SAVE BUTTON -->
+                    <div
+                        style="
+                            display: flex;
+                            justify-content: flex-end;
+                            gap: 12px;
+                            margin-top: 10px;
+                        "
+                    >
+                        <button
+                            class="btn cancel-btn"
+                            style="
+                                padding: 12px 28px;
+                                border: 1px solid rgba(255, 255, 255, 0.2);
+                            "
+                            onclick="resetSettings()"
+                        >
+                            ↺ Reset Defaults
+                        </button>
+                        <button
+                            class="btn primary-btn"
+                            style="padding: 12px 28px"
+                            onclick="
+                                saveSettings();
+                                showSettingsSaved();
+                            "
+                        >
+                            💾 Save Settings
+                        </button>
+                    </div>
+                    <div
+                        id="settings-saved-msg"
+                        style="
+                            display: none;
+                            text-align: right;
+                            margin-top: 10px;
+                            color: #96c93d;
+                            font-weight: 600;
+                            font-size: 0.9rem;
+                        "
+                    >
+                        ✅ Settings saved!
+                    </div>
+                </div>
+
+                <!-- Admin Logs View -->
+                <div id="admin-logs-view" class="view-section hidden">
+                    <header class="flex-header">
+                        <div>
+                            <h1 style="color: #ff9f43">Admin Audit Logs</h1>
+                            <p>
+                                Track all user activities in the inventory
+                                system.
+                            </p>
+                        </div>
+                    </header>
+
+                    <div class="table-toolbar">
+                        <input
+                            type="text"
+                            id="admin-search"
+                            placeholder="Search by user or item..."
+                            class="search-input"
+                        />
+                        <button
+                            class="btn cancel-btn"
+                            id="clear-logs-btn"
+                            style="
+                                padding: 10px 20px;
+                                border: 1px solid rgba(255, 255, 255, 0.2);
+                            "
+                        >
+                            Clear Logs
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table id="admin-logs-table">
+                            <thead>
+                                <tr>
+                                    <th>Date & Time</th>
+                                    <th>User</th>
+                                    <th>Action</th>
+                                    <th>Item Name</th>
+                                    <th>Supplier</th>
+                                    <th>Amount / Qty</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-logs-tbody">
+                                <!-- Rows go here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- Market View -->
+                <div id="market-view" class="view-section hidden">
+                    <!-- Header -->
+                    <div class="market-header">
+                        <div>
+                            <h2 class="market-title">🛒 Global Market</h2>
+                            <p class="market-subtitle">
+                                Discover and buy items listed by other users
+                            </p>
+                        </div>
+                        <div class="market-stats-bar">
+                            <div class="mstat-chip">
+                                <span class="mstat-icon">📦</span>
+                                <div>
+                                    <div class="mstat-num" id="mstat-total">
+                                        0
+                                    </div>
+                                    <div class="mstat-label">Total Items</div>
+                                </div>
+                            </div>
+                            <div class="mstat-chip">
+                                <span class="mstat-icon">🧑‍💼</span>
+                                <div>
+                                    <div class="mstat-num" id="mstat-sellers">
+                                        0
+                                    </div>
+                                    <div class="mstat-label">Sellers</div>
+                                </div>
+                            </div>
+                            <div
+                                class="mstat-chip"
+                                onclick="openSalesHistoryModal()"
+                                style="cursor: pointer"
+                                title="View full sales history"
+                            >
+                                <span class="mstat-icon">📊</span>
+                                <div>
+                                    <div class="mstat-num" id="mstat-sales">
+                                        $0.00
+                                    </div>
+                                    <div class="mstat-label">All Sales ↗</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Featured Items -->
+                    <div class="market-featured-wrap">
+                        <div class="market-featured-title">
+                            ⭐ Featured Items
+                        </div>
+                        <div
+                            class="market-featured-list"
+                            id="market-featured"
+                        ></div>
+                    </div>
+
+                    <!-- Search + Filters -->
+                    <div class="market-filters">
+                        <div class="market-search-wrap">
+                            <span class="market-search-icon">🔍</span>
+                            <input
+                                type="text"
+                                id="market-search"
+                                placeholder="Search items, categories, sellers..."
+                                class="market-search-input"
+                            />
+                        </div>
+                        <select
+                            id="market-filter-cat"
+                            class="market-filter-select"
+                        >
+                            <option value="all">📂 All Categories</option>
+                            <optgroup label="⚙️ Core Components">
+                                <option value="CPU">CPU</option>
+                                <option value="Motherboard">Motherboard</option>
+                                <option value="RAM">RAM</option>
+                                <option value="GPU">GPU</option>
+                                <option value="PSU">PSU</option>
+                                <option value="Computer Case">
+                                    Computer Case
+                                </option>
+                            </optgroup>
+                            <optgroup label="💾 Storage Devices">
+                                <option value="SATA SSD">SATA SSD</option>
+                                <option value="M.2 NVMe SSD">
+                                    M.2 NVMe SSD
+                                </option>
+                                <option value="HDD">HDD</option>
+                                <option value="External Storage">
+                                    External Storage
+                                </option>
+                            </optgroup>
+                            <optgroup label="🖥️ Peripherals">
+                                <option value="Monitor">Monitor</option>
+                                <option value="Keyboard">Keyboard</option>
+                                <option value="Mouse">Mouse</option>
+                                <option value="Headset">Headset</option>
+                                <option value="Speakers">Speakers</option>
+                            </optgroup>
+                            <optgroup label="🔧 Accessories">
+                                <option value="CPU Cooler">CPU Cooler</option>
+                                <option value="Case Fan">Case Fan</option>
+                                <option value="Cable &amp; Adapter">
+                                    Cable &amp; Adapter
+                                </option>
+                                <option value="Thermal Paste">
+                                    Thermal Paste
+                                </option>
+                                <option value="Network Device">
+                                    Network Device
+                                </option>
+                            </optgroup>
+                        </select>
+                        <select
+                            id="market-filter-sort"
+                            class="market-filter-select"
+                        >
+                            <option value="default">↕️ Sort: Default</option>
+                            <option value="price-asc">
+                                💲 Price: Low → High
+                            </option>
+                            <option value="price-desc">
+                                💲 Price: High → Low
+                            </option>
+                            <option value="stock-asc">
+                                📉 Stock: Low → High
+                            </option>
+                            <option value="stock-desc">
+                                📈 Stock: High → Low
+                            </option>
+                            <option value="newest">🕐 Newest First</option>
+                        </select>
+                        <select
+                            id="market-filter-cond"
+                            class="market-filter-select"
+                        >
+                            <option value="all">🔧 All Conditions</option>
+                            <option value="New">✨ New</option>
+                            <option value="Like New">👌 Like New</option>
+                            <option value="Good">👍 Good</option>
+                            <option value="Fair">🔄 Fair</option>
+                        </select>
+                    </div>
+
+                    <!-- Seller Search -->
+                    <div
+                        class="market-search-wrap"
+                        style="
+                            background: rgba(255, 159, 67, 0.07);
+                            border: 1px solid rgba(255, 159, 67, 0.22);
+                            margin-bottom: 16px;
+                        "
+                    >
+                        <span class="market-search-icon">🧑‍💼</span>
+                        <input
+                            type="text"
+                            id="market-seller-search"
+                            placeholder="Search seller by name or #ID (e.g. john or john #1234)..."
+                            class="market-search-input"
+                            style="color: #ff9f43"
+                        />
+                    </div>
+
+                    <!-- Market Table -->
+                    <div class="table-container market-table-container">
+                        <table id="market-table">
+                            <thead>
+                                <tr>
+                                    <th>Item & Seller</th>
+                                    <th>Category</th>
+                                    <th>Condition</th>
+                                    <th>Price</th>
+                                    <th>Status</th>
+                                    <th>Rating</th>
+                                    <th>Listed</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="market-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- View Details Modal -->
+        <div class="modal hidden" id="market-detail-modal">
+            <div class="modal-content" style="max-width: 520px">
+                <div
+                    style="
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        margin-bottom: 20px;
+                    "
+                >
+                    <h2
+                        id="detail-title"
+                        style="margin-bottom: 0; color: #4facfe"
+                    >
+                        Item Details
+                    </h2>
+                    <button
+                        onclick="
+                            document
+                                .getElementById('market-detail-modal')
+                                .classList.add('hidden')
+                        "
+                        style="
+                            background: rgba(255, 255, 255, 0.1);
+                            border: none;
+                            color: white;
+                            font-size: 1.4rem;
+                            cursor: pointer;
+                            border-radius: 8px;
+                            padding: 4px 12px;
+                        "
+                    >
+                        &times;
+                    </button>
+                </div>
+                <div class="detail-grid">
+                    <div class="detail-field">
+                        <span class="detail-key">Item Name</span
+                        ><span id="detail-name" class="detail-val"></span>
+                    </div>
+                    <div class="detail-field">
+                        <span class="detail-key">Category</span
+                        ><span id="detail-category" class="detail-val"></span>
+                    </div>
+                    <div class="detail-field">
+                        <span class="detail-key">Seller</span
+                        ><span
+                            id="detail-seller"
+                            class="detail-val"
+                            style="color: #ff9f43"
+                        ></span>
+                    </div>
+                    <div class="detail-field">
+                        <span class="detail-key">Condition</span
+                        ><span id="detail-condition" class="detail-val"></span>
+                    </div>
+                    <div class="detail-field">
+                        <span class="detail-key">Unit Price</span
+                        ><span
+                            id="detail-price"
+                            class="detail-val"
+                            style="
+                                color: #96c93d;
+                                font-size: 1.2rem;
+                                font-weight: 700;
+                            "
+                        ></span>
+                    </div>
+                    <div class="detail-field">
+                        <span class="detail-key">Stock</span
+                        ><span id="detail-stock" class="detail-val"></span>
+                    </div>
+                    <div class="detail-field">
+                        <span class="detail-key">Supplier</span
+                        ><span id="detail-supplier" class="detail-val"></span>
+                    </div>
+                    <div class="detail-field" style="grid-column: 1 / -1">
+                        <span class="detail-key">Description</span
+                        ><span
+                            id="detail-description"
+                            class="detail-val"
+                            style="font-size: 0.85rem; opacity: 0.85"
+                        ></span>
+                    </div>
+                    <div class="detail-field">
+                        <span class="detail-key">Listed</span
+                        ><span id="detail-listed" class="detail-val"></span>
+                    </div>
+                    <div class="detail-field">
+                        <span class="detail-key">Seller Rating</span
+                        ><span id="detail-rating" class="detail-val"></span>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 12px; margin-top: 24px">
+                    <button
+                        id="detail-buy-btn"
+                        class="btn primary-btn"
+                        style="flex: 1"
+                    >
+                        🛒 Buy Now
+                    </button>
+                    <button
+                        onclick="
+                            document
+                                .getElementById('market-detail-modal')
+                                .classList.add('hidden')
+                        "
+                        class="btn cancel-btn"
+                        style="
+                            flex: 1;
+                            border: 1px solid rgba(255, 255, 255, 0.2);
+                        "
+                    >
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Modal -->
+        <div class="modal hidden" id="cart-modal">
+            <div
+                class="modal-content"
+                style="
+                    max-width: 520px;
+                    max-height: 80vh;
+                    display: flex;
+                    flex-direction: column;
+                "
+            >
+                <div
+                    style="
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        margin-bottom: 20px;
+                    "
+                >
+                    <h2 style="margin-bottom: 0; color: #4facfe">🛒 My Cart</h2>
+                    <button
+                        onclick="
+                            document
+                                .getElementById('cart-modal')
+                                .classList.add('hidden')
+                        "
+                        style="
+                            background: rgba(255, 255, 255, 0.1);
+                            border: none;
+                            color: white;
+                            font-size: 1.4rem;
+                            cursor: pointer;
+                            border-radius: 8px;
+                            padding: 4px 12px;
+                        "
+                    >
+                        &times;
+                    </button>
+                </div>
+                <div style="flex: 1; overflow-y: auto" id="cart-items-wrap">
+                    <p
+                        id="cart-empty-msg"
+                        style="
+                            text-align: center;
+                            opacity: 0.5;
+                            padding: 30px 0;
+                        "
+                    >
+                        Your cart is empty.
+                    </p>
+                </div>
+                <div
+                    style="
+                        border-top: 1px solid rgba(255, 255, 255, 0.1);
+                        padding-top: 15px;
+                        margin-top: 10px;
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                    "
+                >
                     <div>
-                        <h1>Inventory Management</h1>
-                        <p>Manage your products and stock levels.</p>
+                        Total:
+                        <strong
+                            id="cart-total"
+                            style="color: #96c93d; font-size: 1.2rem"
+                            >$0.00</strong
+                        >
                     </div>
-                    <div>
-                        <button class="btn cancel-btn" id="clear-inventory-btn" style="padding: 10px 20px; margin-right: 10px; border: 1px solid rgba(255,255,255,0.2);">Clear All</button>
-                        <button class="btn primary-btn" id="add-product-btn" style="padding: 10px 20px;">+ Add Product</button>
-                    </div>
-                </header>
-
-                <div class="cards-grid" style="margin-bottom: 30px;">
-                    <div class="dashboard-card">
-                        <h3>Total Products</h3>
-                        <p id="inv-total-products" class="stat-num">0</p>
-                    </div>
-                    <div class="dashboard-card">
-                        <h3 style="color: #f39c12;">Items to Keep</h3>
-                        <p id="inv-total-keep" class="stat-num" style="color: #f39c12;">0</p>
-                    </div>
-                    <div class="dashboard-card">
-                        <h3 style="color: #96c93d;">Items for Sale</h3>
-                        <p id="inv-total-sale" class="stat-num" style="color: #96c93d;">0</p>
-                    </div>
-                    <div class="dashboard-card">
-                        <h3>Total Stock Value</h3>
-                        <p id="inv-total-value" class="stat-num">$0.00</p>
-                    </div>
-                </div>
-
-                <div class="table-toolbar">
-                    <input type="text" id="inventory-search" placeholder="Search products..." class="search-input">
-                    <select id="inventory-filter" class="filter-select">
-                        <option value="all">All Categories</option>
-                        <optgroup label="Computer Components">
-                            <option value="CPU">CPU</option>
-                            <option value="Motherboard">Motherboard</option>
-                            <option value="RAM">RAM</option>
-                            <option value="GPU">GPU</option>
-                            <option value="SSD">SSD</option>
-                            <option value="HDD">HDD</option>
-                            <option value="PSU">PSU</option>
-                        </optgroup>
-                        <optgroup label="Networking Components">
-                            <option value="Router">Router</option>
-                            <option value="Switch">Switch</option>
-                            <option value="Modem">Modem</option>
-                            <option value="Access Point">Access Point</option>
-                            <option value="Network Cable">Network Cable</option>
-                        </optgroup>
-                    </select>
-                </div>
-
-                <div class="table-container">
-                    <table id="inventory-table">
-                        <thead>
-                            <tr>
-                                <th data-sort="id">ID ↕</th>
-                                <th data-sort="name">Product Name ↕</th>
-                                <th data-sort="category">Category ↕</th>
-                                <th data-sort="price">Price ↕</th>
-                                <th data-sort="quantity">Stock ↕</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="inventory-tbody">
-                            <!-- Rows go here -->
-                        </tbody>
-                    </table>
+                    <button
+                        class="btn primary-btn"
+                        style="padding: 10px 24px"
+                        onclick="checkoutCart()"
+                    >
+                        ✅ Checkout All
+                    </button>
                 </div>
             </div>
-            
-            <!-- Other Views (Placeholders) -->
-            <div id="profile-view" class="view-section hidden">
-                <header><h1>Profile</h1><p>Your profile details.</p></header>
-            </div>
-            <div id="settings-view" class="view-section hidden">
-                <header><h1>Settings</h1><p>Application settings.</p></header>
-            </div>
+        </div>
 
-            <!-- Admin Logs View -->
-            <div id="admin-logs-view" class="view-section hidden">
-                <header class="flex-header">
-                    <div>
-                        <h1 style="color: #ff9f43;">Admin Audit Logs</h1>
-                        <p>Track all user activities in the inventory system.</p>
+        <!-- User Add-to-Inventory Modal (non-admin) -->
+        <div id="user-product-modal" class="modal hidden">
+            <div
+                class="modal-content"
+                style="
+                    max-width: 520px;
+                    max-height: 90vh;
+                    display: flex;
+                    flex-direction: column;
+                    overflow: hidden;
+                "
+            >
+                <div
+                    style="
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        margin-bottom: 20px;
+                    "
+                >
+                    <h2 style="margin-bottom: 0">📦 Add to My Inventory</h2>
+                    <button
+                        id="close-user-product-btn"
+                        style="
+                            background: rgba(255, 255, 255, 0.1);
+                            border: none;
+                            color: white;
+                            font-size: 1.4rem;
+                            cursor: pointer;
+                            border-radius: 8px;
+                            padding: 4px 12px;
+                        "
+                    >
+                        &times;
+                    </button>
+                </div>
+                <form
+                    id="user-product-form"
+                    onsubmit="return false;"
+                    style="
+                        display: flex;
+                        flex-direction: column;
+                        flex: 1;
+                        overflow: hidden;
+                        min-height: 0;
+                    "
+                >
+                    <div
+                        style="
+                            flex: 1;
+                            overflow-y: auto;
+                            padding-right: 6px;
+                            margin-right: -6px;
+                        "
+                    >
+                        <!-- Search + Catalog Selector -->
+                        <div style="margin-bottom: 14px">
+                            <label
+                                style="
+                                    color: rgba(255, 255, 255, 0.6);
+                                    font-size: 0.82rem;
+                                    margin-bottom: 6px;
+                                    display: block;
+                                "
+                                >📦 Select a product from catalog</label
+                            >
+                            <select
+                                id="user-prod-select"
+                                style="
+                                    width: 100%;
+                                    padding: 12px 14px;
+                                    border-radius: 10px;
+                                    background: rgba(30, 40, 60, 0.95);
+                                    color: white;
+                                    border: 1px solid rgba(255, 255, 255, 0.15);
+                                    font-size: 0.88rem;
+                                    appearance: none;
+                                    box-sizing: border-box;
+                                    cursor: pointer;
+                                "
+                                required
+                            >
+                                <option value="" disabled selected>
+                                    — Select a product —
+                                </option>
+                            </select>
+                        </div>
+                        <!-- Product Preview Card -->
+                        <div
+                            id="user-prod-preview"
+                            style="
+                                display: none;
+                                background: rgba(79, 172, 254, 0.07);
+                                border: 1px solid rgba(79, 172, 254, 0.22);
+                                border-radius: 12px;
+                                padding: 14px;
+                                margin-bottom: 16px;
+                            "
+                        >
+                            <div
+                                style="
+                                    display: flex;
+                                    justify-content: space-between;
+                                    align-items: flex-start;
+                                    gap: 10px;
+                                "
+                            >
+                                <div style="flex: 1">
+                                    <div
+                                        id="upv-name"
+                                        style="
+                                            color: #4facfe;
+                                            font-weight: 700;
+                                            font-size: 0.98rem;
+                                        "
+                                    ></div>
+                                    <div
+                                        id="upv-category"
+                                        style="
+                                            color: rgba(255, 255, 255, 0.45);
+                                            font-size: 0.78rem;
+                                            margin-top: 3px;
+                                        "
+                                    ></div>
+                                </div>
+                                <div
+                                    id="upv-price"
+                                    style="
+                                        color: #96c93d;
+                                        font-weight: 800;
+                                        font-size: 1.15rem;
+                                        white-space: nowrap;
+                                    "
+                                ></div>
+                            </div>
+                            <div
+                                id="upv-desc"
+                                style="
+                                    color: rgba(255, 255, 255, 0.52);
+                                    font-size: 0.78rem;
+                                    margin-top: 9px;
+                                    line-height: 1.5;
+                                "
+                            ></div>
+                            <div
+                                id="upv-supplier"
+                                style="
+                                    color: rgba(255, 255, 255, 0.3);
+                                    font-size: 0.73rem;
+                                    margin-top: 5px;
+                                "
+                            ></div>
+                            <!-- Profit Breakdown -->
+                            <div
+                                id="upv-profit-row"
+                                style="
+                                    display: none;
+                                    margin-top: 10px;
+                                    background: rgba(150, 201, 61, 0.1);
+                                    border: 1px solid rgba(150, 201, 61, 0.2);
+                                    border-radius: 8px;
+                                    padding: 8px 10px;
+                                "
+                            >
+                                <div
+                                    style="
+                                        display: flex;
+                                        justify-content: space-between;
+                                        align-items: center;
+                                        flex-wrap: wrap;
+                                        gap: 6px;
+                                    "
+                                >
+                                    <div style="font-size: 0.75rem">
+                                        <span
+                                            style="
+                                                color: rgba(
+                                                    255,
+                                                    255,
+                                                    255,
+                                                    0.45
+                                                );
+                                            "
+                                            >System Price:</span
+                                        >
+                                        <span
+                                            id="upv-sys-price"
+                                            style="
+                                                color: rgba(255, 255, 255, 0.7);
+                                                font-weight: 600;
+                                                margin-left: 4px;
+                                            "
+                                        ></span>
+                                    </div>
+                                    <div
+                                        style="
+                                            color: rgba(255, 255, 255, 0.25);
+                                            font-size: 0.7rem;
+                                        "
+                                    >
+                                        →
+                                    </div>
+                                    <div style="font-size: 0.75rem">
+                                        <span
+                                            style="
+                                                color: rgba(
+                                                    255,
+                                                    255,
+                                                    255,
+                                                    0.45
+                                                );
+                                            "
+                                            >Your Price:</span
+                                        >
+                                        <span
+                                            id="upv-sell-price"
+                                            style="
+                                                color: #96c93d;
+                                                font-weight: 700;
+                                                margin-left: 4px;
+                                            "
+                                        ></span>
+                                        <span
+                                            id="upv-markup-pct"
+                                            style="
+                                                color: #96c93d;
+                                                font-size: 0.7rem;
+                                                margin-left: 2px;
+                                            "
+                                            >(+20%)</span
+                                        >
+                                    </div>
+                                    <div
+                                        style="
+                                            font-size: 0.75rem;
+                                            background: rgba(
+                                                243,
+                                                156,
+                                                18,
+                                                0.15
+                                            );
+                                            border-radius: 5px;
+                                            padding: 2px 7px;
+                                        "
+                                    >
+                                        <span
+                                            style="
+                                                color: rgba(
+                                                    255,
+                                                    255,
+                                                    255,
+                                                    0.45
+                                                );
+                                            "
+                                            >Profit:</span
+                                        >
+                                        <span
+                                            id="upv-profit"
+                                            style="
+                                                color: #f39c12;
+                                                font-weight: 700;
+                                                margin-left: 3px;
+                                            "
+                                        ></span>
+                                        <span
+                                            style="
+                                                color: #f39c12;
+                                                font-size: 0.68rem;
+                                            "
+                                            >/item</span
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Condition Selector -->
+                        <input
+                            type="hidden"
+                            id="user-prod-sys-price"
+                            value="0"
+                        />
+                        <div style="margin-bottom: 16px">
+                            <label
+                                style="
+                                    color: rgba(255, 255, 255, 0.65);
+                                    font-size: 0.82rem;
+                                    margin-bottom: 8px;
+                                    display: block;
+                                "
+                            >
+                                Item Condition
+                                <span
+                                    style="
+                                        color: rgba(255, 255, 255, 0.3);
+                                        font-size: 0.72rem;
+                                    "
+                                    >(auto-adjusts price)</span
+                                >
+                            </label>
+                            <div
+                                style="
+                                    display: grid;
+                                    grid-template-columns: 1fr 1fr;
+                                    gap: 8px;
+                                "
+                            >
+                                <label style="cursor: pointer; display: block">
+                                    <input
+                                        type="radio"
+                                        name="user-prod-condition"
+                                        value="New"
+                                        checked
+                                        style="display: none"
+                                    />
+                                    <div
+                                        class="user-cond-card"
+                                        data-cond="New"
+                                        style="
+                                            background: #0d1117;
+                                            border: 2px solid #96c93d;
+                                            border-radius: 10px;
+                                            padding: 12px 8px;
+                                            text-align: center;
+                                            transition: border-color 0.2s;
+                                        "
+                                    >
+                                        <div style="font-size: 1.3rem">✨</div>
+                                        <div
+                                            style="
+                                                color: white;
+                                                font-weight: 700;
+                                                font-size: 0.88rem;
+                                                margin-top: 5px;
+                                            "
+                                        >
+                                            Brand New
+                                        </div>
+                                        <div
+                                            class="cond-pct-label"
+                                            style="
+                                                color: #96c93d;
+                                                font-size: 0.72rem;
+                                                margin-top: 3px;
+                                                font-weight: 600;
+                                            "
+                                        >
+                                            +20% markup
+                                        </div>
+                                    </div>
+                                </label>
+                                <label style="cursor: pointer; display: block">
+                                    <input
+                                        type="radio"
+                                        name="user-prod-condition"
+                                        value="Like New"
+                                        style="display: none"
+                                    />
+                                    <div
+                                        class="user-cond-card"
+                                        data-cond="Like New"
+                                        style="
+                                            background: #0d1117;
+                                            border: 2px solid
+                                                rgba(255, 255, 255, 0.12);
+                                            border-radius: 10px;
+                                            padding: 12px 8px;
+                                            text-align: center;
+                                            transition: border-color 0.2s;
+                                        "
+                                    >
+                                        <div style="font-size: 1.3rem">👌</div>
+                                        <div
+                                            style="
+                                                color: white;
+                                                font-weight: 700;
+                                                font-size: 0.88rem;
+                                                margin-top: 5px;
+                                            "
+                                        >
+                                            Like New
+                                        </div>
+                                        <div
+                                            class="cond-pct-label"
+                                            style="
+                                                color: rgba(
+                                                    255,
+                                                    255,
+                                                    255,
+                                                    0.35
+                                                );
+                                                font-size: 0.72rem;
+                                                margin-top: 3px;
+                                            "
+                                        >
+                                            +10% markup
+                                        </div>
+                                    </div>
+                                </label>
+                                <label style="cursor: pointer; display: block">
+                                    <input
+                                        type="radio"
+                                        name="user-prod-condition"
+                                        value="Good"
+                                        style="display: none"
+                                    />
+                                    <div
+                                        class="user-cond-card"
+                                        data-cond="Good"
+                                        style="
+                                            background: #0d1117;
+                                            border: 2px solid
+                                                rgba(255, 255, 255, 0.12);
+                                            border-radius: 10px;
+                                            padding: 12px 8px;
+                                            text-align: center;
+                                            transition: border-color 0.2s;
+                                        "
+                                    >
+                                        <div style="font-size: 1.3rem">👍</div>
+                                        <div
+                                            style="
+                                                color: white;
+                                                font-weight: 700;
+                                                font-size: 0.88rem;
+                                                margin-top: 5px;
+                                            "
+                                        >
+                                            Good
+                                        </div>
+                                        <div
+                                            class="cond-pct-label"
+                                            style="
+                                                color: rgba(
+                                                    255,
+                                                    255,
+                                                    255,
+                                                    0.35
+                                                );
+                                                font-size: 0.72rem;
+                                                margin-top: 3px;
+                                            "
+                                        >
+                                            −10% discount
+                                        </div>
+                                    </div>
+                                </label>
+                                <label style="cursor: pointer; display: block">
+                                    <input
+                                        type="radio"
+                                        name="user-prod-condition"
+                                        value="Fair"
+                                        style="display: none"
+                                    />
+                                    <div
+                                        class="user-cond-card"
+                                        data-cond="Fair"
+                                        style="
+                                            background: #0d1117;
+                                            border: 2px solid
+                                                rgba(255, 255, 255, 0.12);
+                                            border-radius: 10px;
+                                            padding: 12px 8px;
+                                            text-align: center;
+                                            transition: border-color 0.2s;
+                                        "
+                                    >
+                                        <div style="font-size: 1.3rem">🔄</div>
+                                        <div
+                                            style="
+                                                color: white;
+                                                font-weight: 700;
+                                                font-size: 0.88rem;
+                                                margin-top: 5px;
+                                            "
+                                        >
+                                            Fair
+                                        </div>
+                                        <div
+                                            class="cond-pct-label"
+                                            style="
+                                                color: rgba(
+                                                    255,
+                                                    255,
+                                                    255,
+                                                    0.35
+                                                );
+                                                font-size: 0.72rem;
+                                                margin-top: 3px;
+                                            "
+                                        >
+                                            −25% discount
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        <!-- Price & Qty -->
+                        <div
+                            style="
+                                display: flex;
+                                gap: 12px;
+                                margin-bottom: 16px;
+                            "
+                        >
+                            <div class="input-group" style="flex: 1">
+                                <input
+                                    type="number"
+                                    id="user-prod-price"
+                                    step="0.01"
+                                    min="0"
+                                    required
+                                />
+                                <label for="user-prod-price"
+                                    >Selling Price</label
+                                >
+                            </div>
+                            <div class="input-group" style="flex: 1">
+                                <input
+                                    type="number"
+                                    id="user-prod-qty"
+                                    min="1"
+                                    value="1"
+                                    required
+                                />
+                                <label for="user-prod-qty">Quantity</label>
+                            </div>
+                        </div>
+                        <!-- Purpose -->
+                        <div style="margin-bottom: 20px">
+                            <label
+                                style="
+                                    color: rgba(255, 255, 255, 0.65);
+                                    font-size: 0.82rem;
+                                    margin-bottom: 8px;
+                                    display: block;
+                                "
+                                >Purpose</label
+                            >
+                            <div style="display: flex; gap: 18px">
+                                <label
+                                    style="
+                                        color: white;
+                                        display: flex;
+                                        align-items: center;
+                                        gap: 6px;
+                                        cursor: pointer;
+                                        font-size: 0.92rem;
+                                    "
+                                    ><input
+                                        type="radio"
+                                        name="user-prod-purpose"
+                                        value="For Sale"
+                                        checked
+                                    />
+                                    🏷️ For Sale</label
+                                >
+                                <label
+                                    style="
+                                        color: white;
+                                        display: flex;
+                                        align-items: center;
+                                        gap: 6px;
+                                        cursor: pointer;
+                                        font-size: 0.92rem;
+                                    "
+                                    ><input
+                                        type="radio"
+                                        name="user-prod-purpose"
+                                        value="To Keep"
+                                    />
+                                    📦 To Keep</label
+                                >
+                            </div>
+                        </div>
                     </div>
-                </header>
+                    <!-- Sticky action buttons -->
+                    <div
+                        class="modal-actions"
+                        style="
+                            flex-shrink: 0;
+                            border-top: 1px solid rgba(255, 255, 255, 0.1);
+                            padding-top: 14px;
+                            margin-top: 10px;
+                        "
+                    >
+                        <button
+                            type="button"
+                            class="btn cancel-btn"
+                            id="close-user-product-btn2"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            type="submit"
+                            class="btn primary-btn"
+                            style="padding: 10px 20px"
+                        >
+                            ✅ Add to My Inventory
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
 
-                <div class="table-toolbar">
-                    <input type="text" id="admin-search" placeholder="Search by user or item..." class="search-input">
-                    <button class="btn cancel-btn" id="clear-logs-btn" style="padding: 10px 20px; border: 1px solid rgba(255,255,255,0.2);">Clear Logs</button>
+        <!-- Add/Edit Product Modal -->
+        <div id="product-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2 id="modal-title">Add Product</h2>
+                <form id="product-form" onsubmit="return false;">
+                    <input type="hidden" id="prod-id" />
+                    <div class="input-group" style="margin-bottom: 20px">
+                        <input type="text" id="prod-name" required />
+                        <label for="prod-name">Product Name</label>
+                    </div>
+                    <div class="input-group" style="margin-bottom: 20px">
+                        <textarea
+                            id="prod-description"
+                            rows="2"
+                            style="
+                                width: 100%;
+                                padding: 15px;
+                                border-radius: 10px;
+                                background: rgba(255, 255, 255, 0.08);
+                                color: white;
+                                border: 1px solid rgba(255, 255, 255, 0.15);
+                                font-family: inherit;
+                                font-size: 0.9rem;
+                                resize: vertical;
+                                box-sizing: border-box;
+                            "
+                            placeholder="Product description (optional)"
+                        ></textarea>
+                    </div>
+                    <div class="input-group" style="margin-bottom: 20px">
+                        <select
+                            id="prod-main-category"
+                            class="filter-select"
+                            style="
+                                width: 100%;
+                                padding: 15px;
+                                border-radius: 10px;
+                                background: rgba(255, 255, 255, 0.1);
+                                color: white;
+                                border: 1px solid rgba(255, 255, 255, 0.1);
+                                appearance: none;
+                            "
+                            required
+                        >
+                            <option value="" disabled selected>
+                                Select Main Category
+                            </option>
+                            <option
+                                value="Core Components"
+                                style="background: #2c3e50"
+                            >
+                                ⚙️ Core Components
+                            </option>
+                            <option
+                                value="Storage Devices"
+                                style="background: #2c3e50"
+                            >
+                                💾 Storage Devices
+                            </option>
+                            <option
+                                value="Peripherals"
+                                style="background: #2c3e50"
+                            >
+                                🖥️ Peripherals
+                            </option>
+                            <option
+                                value="Accessories"
+                                style="background: #2c3e50"
+                            >
+                                🔧 Accessories
+                            </option>
+                        </select>
+                    </div>
+                    <div class="input-group" style="margin-bottom: 20px">
+                        <select
+                            id="prod-category"
+                            class="filter-select"
+                            style="
+                                width: 100%;
+                                padding: 15px;
+                                border-radius: 10px;
+                                background: rgba(255, 255, 255, 0.1);
+                                color: white;
+                                border: 1px solid rgba(255, 255, 255, 0.1);
+                                appearance: none;
+                            "
+                            required
+                            disabled
+                        >
+                            <option value="" disabled selected>
+                                Select Specific Part
+                            </option>
+                        </select>
+                    </div>
+                    <div style="display: flex; gap: 15px">
+                        <div class="input-group" style="flex: 1">
+                            <input
+                                type="number"
+                                id="prod-cost-price"
+                                step="0.01"
+                                min="0"
+                            />
+                            <label for="prod-cost-price">Cost Price ($)</label>
+                        </div>
+                        <div class="input-group" style="flex: 1">
+                            <input
+                                type="number"
+                                id="prod-price"
+                                step="0.01"
+                                required
+                                min="0"
+                            />
+                            <label for="prod-price">Selling Price ($)</label>
+                        </div>
+                        <div class="input-group" style="flex: 1">
+                            <input
+                                type="number"
+                                id="prod-quantity"
+                                required
+                                min="0"
+                            />
+                            <label for="prod-quantity">Stock Qty</label>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="prod-supplier" required />
+                        <label for="prod-supplier">Supplier</label>
+                    </div>
+                    <div
+                        class="options"
+                        style="
+                            margin-bottom: 20px;
+                            display: flex;
+                            justify-content: flex-start;
+                            gap: 20px;
+                            color: white;
+                        "
+                    >
+                        <label
+                            ><input
+                                type="radio"
+                                name="prod-purpose"
+                                value="For Sale"
+                                checked
+                            />
+                            For Sale</label
+                        >
+                        <label
+                            ><input
+                                type="radio"
+                                name="prod-purpose"
+                                value="To Keep"
+                            />
+                            To Keep</label
+                        >
+                    </div>
+                    <div class="modal-actions">
+                        <button
+                            type="button"
+                            class="btn cancel-btn"
+                            id="close-modal-btn"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            type="submit"
+                            class="btn primary-btn"
+                            style="padding: 10px 20px"
+                        >
+                            Save
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Stock Adjustment Modal -->
+        <div id="stock-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>
+                    Adjust Stock:
+                    <span id="stock-prod-name" style="color: #4facfe"></span>
+                </h2>
+                <form id="stock-form" onsubmit="return false;">
+                    <input type="hidden" id="stock-prod-id" />
+                    <div
+                        class="options"
+                        style="
+                            margin-bottom: 20px;
+                            display: flex;
+                            justify-content: flex-start;
+                            gap: 20px;
+                        "
+                    >
+                        <label
+                            ><input
+                                type="radio"
+                                name="stock-type"
+                                value="in"
+                                checked
+                            />
+                            Stock IN (+)</label
+                        >
+                        <label
+                            ><input
+                                type="radio"
+                                name="stock-type"
+                                value="out"
+                            />
+                            Stock OUT (-)</label
+                        >
+                    </div>
+                    <div class="input-group">
+                        <input
+                            type="number"
+                            id="stock-amount"
+                            required
+                            min="1"
+                        />
+                        <label for="stock-amount">Amount</label>
+                    </div>
+                    <div class="modal-actions">
+                        <button
+                            type="button"
+                            class="btn cancel-btn"
+                            id="close-stock-btn"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            type="submit"
+                            class="btn primary-btn"
+                            style="padding: 10px 20px"
+                        >
+                            Confirm
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Buy Modal -->
+        <div class="modal hidden" id="buy-modal">
+            <div class="modal-content" style="max-width: 400px">
+                <h2 id="buy-modal-title">Buy Product</h2>
+                <form id="buy-form" onsubmit="return false;">
+                    <input type="hidden" id="buy-prod-id" />
+                    <p style="margin-bottom: 10px">
+                        Buying: <strong id="buy-prod-name"></strong>
+                    </p>
+                    <p style="margin-bottom: 15px">
+                        From Seller:
+                        <strong
+                            id="buy-prod-seller"
+                            style="color: #ff9f43"
+                        ></strong>
+                    </p>
+                    <div class="input-group">
+                        <input type="number" id="buy-amount" min="1" required />
+                        <label for="buy-amount">Quantity to Buy</label>
+                    </div>
+                    <div style="display: flex; gap: 15px; margin-top: 20px">
+                        <button
+                            type="submit"
+                            class="btn primary-btn"
+                            style="
+                                flex: 1;
+                                background: linear-gradient(
+                                    135deg,
+                                    #00b09b,
+                                    #96c93d
+                                );
+                            "
+                        >
+                            Confirm Buy
+                        </button>
+                        <button
+                            type="button"
+                            class="btn secondary-btn"
+                            id="close-buy-btn"
+                            style="flex: 1"
+                        >
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Receipt Modal -->
+        <div class="modal hidden" id="receipt-modal">
+            <div class="modal-content" style="max-width: 480px">
+                <div
+                    id="receipt-content"
+                    style="
+                        font-family: &quot;Inter&quot;, monospace;
+                        color: white;
+                    "
+                >
+                    <div
+                        style="
+                            text-align: center;
+                            border-bottom: 1px dashed rgba(255, 255, 255, 0.3);
+                            padding-bottom: 15px;
+                            margin-bottom: 15px;
+                        "
+                    >
+                        <div style="font-size: 2rem">🧾</div>
+                        <h2
+                            style="
+                                font-size: 1.4rem;
+                                margin-bottom: 4px;
+                                color: #00f2fe;
+                            "
+                        >
+                            PURCHASE RECEIPT
+                        </h2>
+                        <p style="font-size: 0.8rem; opacity: 0.6; margin: 0">
+                            MyApp Global Market
+                        </p>
+                    </div>
+                    <div
+                        style="
+                            display: flex;
+                            justify-content: space-between;
+                            margin-bottom: 8px;
+                        "
+                    >
+                        <span style="opacity: 0.7">Receipt No:</span>
+                        <span
+                            id="rcpt-no"
+                            style="color: #4facfe; font-weight: 600"
+                        ></span>
+                    </div>
+                    <div
+                        style="
+                            display: flex;
+                            justify-content: space-between;
+                            margin-bottom: 8px;
+                        "
+                    >
+                        <span style="opacity: 0.7">Date & Time:</span>
+                        <span id="rcpt-date"></span>
+                    </div>
+                    <div
+                        style="
+                            display: flex;
+                            justify-content: space-between;
+                            margin-bottom: 8px;
+                        "
+                    >
+                        <span style="opacity: 0.7">Buyer:</span>
+                        <span
+                            id="rcpt-buyer"
+                            style="color: #00f2fe; font-weight: 600"
+                        ></span>
+                    </div>
+                    <div
+                        style="
+                            display: flex;
+                            justify-content: space-between;
+                            margin-bottom: 8px;
+                        "
+                    >
+                        <span style="opacity: 0.7">Seller:</span>
+                        <span
+                            id="rcpt-seller"
+                            style="color: #ff9f43; font-weight: 600"
+                        ></span>
+                    </div>
+                    <div
+                        style="
+                            border-top: 1px dashed rgba(255, 255, 255, 0.3);
+                            margin: 15px 0;
+                        "
+                    ></div>
+                    <div
+                        style="
+                            display: flex;
+                            justify-content: space-between;
+                            margin-bottom: 8px;
+                        "
+                    >
+                        <span style="opacity: 0.7">Item:</span>
+                        <span id="rcpt-item" style="font-weight: 600"></span>
+                    </div>
+                    <div
+                        style="
+                            display: flex;
+                            justify-content: space-between;
+                            margin-bottom: 8px;
+                        "
+                    >
+                        <span style="opacity: 0.7">Category:</span>
+                        <span id="rcpt-category"></span>
+                    </div>
+                    <div
+                        style="
+                            display: flex;
+                            justify-content: space-between;
+                            margin-bottom: 8px;
+                        "
+                    >
+                        <span style="opacity: 0.7">Unit Price:</span>
+                        <span id="rcpt-unit-price"></span>
+                    </div>
+                    <div
+                        style="
+                            display: flex;
+                            justify-content: space-between;
+                            margin-bottom: 8px;
+                        "
+                    >
+                        <span style="opacity: 0.7">Quantity:</span>
+                        <span id="rcpt-qty"></span>
+                    </div>
+                    <div
+                        style="
+                            border-top: 1px dashed rgba(255, 255, 255, 0.3);
+                            margin: 15px 0;
+                        "
+                    ></div>
+                    <div
+                        style="
+                            display: flex;
+                            justify-content: space-between;
+                            margin-bottom: 6px;
+                            font-size: 1.3rem;
+                        "
+                    >
+                        <span style="font-weight: 700">TOTAL</span>
+                        <span
+                            id="rcpt-total"
+                            style="color: #96c93d; font-weight: 700"
+                        ></span>
+                    </div>
+                    <div
+                        style="
+                            text-align: center;
+                            margin-top: 20px;
+                            opacity: 0.5;
+                            font-size: 0.75rem;
+                            border-top: 1px dashed rgba(255, 255, 255, 0.3);
+                            padding-top: 12px;
+                        "
+                    >
+                        Thank you for your purchase! 🎉
+                    </div>
                 </div>
-
-                <div class="table-container">
-                    <table id="admin-logs-table">
-                        <thead>
-                            <tr>
-                                <th>Date & Time</th>
-                                <th>User</th>
-                                <th>Action</th>
-                                <th>Item Name</th>
-                                <th>Supplier</th>
-                                <th>Amount / Qty</th>
-                            </tr>
-                        </thead>
-                        <tbody id="admin-logs-tbody">
-                            <!-- Rows go here -->
-                        </tbody>
-                    </table>
+                <div style="display: flex; gap: 12px; margin-top: 20px">
+                    <button
+                        onclick="printReceipt()"
+                        class="btn primary-btn"
+                        style="flex: 1"
+                    >
+                        🖨️ Print
+                    </button>
+                    <button
+                        onclick="closeReceipt()"
+                        class="btn cancel-btn"
+                        style="
+                            flex: 1;
+                            border: 1px solid rgba(255, 255, 255, 0.2);
+                        "
+                    >
+                        Close
+                    </button>
                 </div>
             </div>
-        <!-- Market View -->
-        <div id="market-view" class="view-section hidden">
-            <header>
-                <h2>Global Market</h2>
-                <p style="color: rgba(255,255,255,0.7); font-size: 0.9em;">Buy items listed by other users.</p>
-            </header>
-            <div class="content-wrapper">
-                <div class="table-toolbar">
-                    <input type="text" id="market-search" placeholder="Search market..." class="search-input">
+        </div>
+
+        <!-- Purpose Filter Modal -->
+        <div class="modal hidden" id="purpose-modal">
+            <div
+                class="modal-content"
+                style="
+                    max-width: 650px;
+                    max-height: 80vh;
+                    display: flex;
+                    flex-direction: column;
+                "
+            >
+                <div
+                    style="
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        margin-bottom: 20px;
+                    "
+                >
+                    <h2 id="purpose-modal-title" style="margin-bottom: 0">
+                        Items
+                    </h2>
+                    <button
+                        onclick="closePurposeModal()"
+                        style="
+                            background: rgba(255, 255, 255, 0.1);
+                            border: none;
+                            color: white;
+                            font-size: 1.4rem;
+                            cursor: pointer;
+                            border-radius: 8px;
+                            padding: 4px 12px;
+                            line-height: 1;
+                        "
+                    >
+                        &times;
+                    </button>
                 </div>
-                <div class="table-container">
+                <div class="table-container" style="flex: 1; overflow-y: auto">
                     <table>
                         <thead>
                             <tr>
                                 <th>ID</th>
-                                <th>Item & Seller</th>
+                                <th style="color: #4facfe">User</th>
+                                <th>Product Name</th>
                                 <th>Category</th>
                                 <th>Price</th>
                                 <th>Stock</th>
-                                <th>Action</th>
+                                <th>Actions</th>
                             </tr>
                         </thead>
-                        <tbody id="market-tbody">
-                            <!-- Market rows populated by JS -->
-                        </tbody>
+                        <tbody id="purpose-modal-tbody"></tbody>
                     </table>
                 </div>
             </div>
         </div>
-        </main>
-    </div>
 
-    <!-- Add/Edit Product Modal -->
-    <div id="product-modal" class="modal hidden">
-        <div class="modal-content">
-            <h2 id="modal-title">Add Product</h2>
-            <form id="product-form" onsubmit="return false;">
-                <input type="hidden" id="prod-id">
-                <div class="input-group" style="margin-bottom: 20px;">
-                    <select id="prod-main-category" class="filter-select" style="width: 100%; padding: 15px; border-radius: 10px; background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.1); appearance: none;" required>
-                        <option value="" disabled selected>Select Main Category</option>
-                        <option value="Computer Component" style="background:#2c3e50;">Computer Component</option>
-                        <option value="Networking Component" style="background:#2c3e50;">Networking Component</option>
-                    </select>
+        <!-- Sales History Modal -->
+        <div id="sales-history-modal" class="modal hidden">
+            <div class="modal-content" style="max-width: 720px">
+                <div
+                    style="
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        margin-bottom: 18px;
+                    "
+                >
+                    <h2 style="margin-bottom: 0; color: #4facfe">
+                        📊 All Sales History
+                    </h2>
+                    <button
+                        onclick="
+                            document
+                                .getElementById('sales-history-modal')
+                                .classList.add('hidden')
+                        "
+                        style="
+                            background: rgba(255, 255, 255, 0.1);
+                            border: none;
+                            color: white;
+                            font-size: 1.4rem;
+                            cursor: pointer;
+                            border-radius: 8px;
+                            padding: 4px 12px;
+                        "
+                    >
+                        &times;
+                    </button>
                 </div>
-                <div class="input-group" style="margin-bottom: 20px;">
-                    <select id="prod-category" class="filter-select" style="width: 100%; padding: 15px; border-radius: 10px; background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.1); appearance: none;" required disabled>
-                        <option value="" disabled selected>Select Specific Part</option>
-                    </select>
+                <div
+                    id="sales-summary"
+                    style="
+                        display: flex;
+                        gap: 12px;
+                        margin-bottom: 18px;
+                        flex-wrap: wrap;
+                    "
+                ></div>
+                <div
+                    class="table-container"
+                    style="max-height: 360px; overflow-y: auto"
+                >
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Item</th>
+                                <th style="color: #ff9f43">Seller</th>
+                                <th style="color: #4facfe">Buyer</th>
+                                <th>Qty</th>
+                                <th style="color: #96c93d">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sales-history-tbody"></tbody>
+                    </table>
                 </div>
-                <div style="display: flex; gap: 15px;">
-                    <div class="input-group" style="flex: 1;">
-                        <input type="number" id="prod-price" step="0.01" required min="0">
-                        <label for="prod-price">Price ($)</label>
-                    </div>
-                    <div class="input-group" style="flex: 1;">
-                        <input type="number" id="prod-quantity" required min="0">
-                        <label for="prod-quantity">Initial Qty</label>
-                    </div>
+                <div
+                    style="
+                        display: flex;
+                        justify-content: flex-end;
+                        margin-top: 16px;
+                    "
+                >
+                    <button
+                        onclick="
+                            document
+                                .getElementById('sales-history-modal')
+                                .classList.add('hidden')
+                        "
+                        class="btn cancel-btn"
+                        style="
+                            padding: 10px 24px;
+                            border: 1px solid rgba(255, 255, 255, 0.2);
+                        "
+                    >
+                        Close
+                    </button>
                 </div>
-                <div class="input-group">
-                    <input type="text" id="prod-supplier" required>
-                    <label for="prod-supplier">Supplier</label>
-                </div>
-                <div class="options" style="margin-bottom: 20px; display: flex; justify-content: flex-start; gap: 20px; color: white;">
-                    <label><input type="radio" name="prod-purpose" value="For Sale" checked> For Sale</label>
-                    <label><input type="radio" name="prod-purpose" value="To Keep"> To Keep</label>
-                </div>
-                <div class="modal-actions">
-                    <button type="button" class="btn cancel-btn" id="close-modal-btn">Cancel</button>
-                    <button type="submit" class="btn primary-btn" style="padding: 10px 20px;">Save</button>
-                </div>
-            </form>
+            </div>
         </div>
-    </div>
 
-    <!-- Stock Adjustment Modal -->
-    <div id="stock-modal" class="modal hidden">
-        <div class="modal-content">
-            <h2>Adjust Stock: <span id="stock-prod-name" style="color: #4facfe;"></span></h2>
-            <form id="stock-form" onsubmit="return false;">
-                <input type="hidden" id="stock-prod-id">
-                <div class="options" style="margin-bottom: 20px; display: flex; justify-content: flex-start; gap: 20px;">
-                    <label><input type="radio" name="stock-type" value="in" checked> Stock IN (+)</label>
-                    <label><input type="radio" name="stock-type" value="out"> Stock OUT (-)</label>
-                </div>
-                <div class="input-group">
-                    <input type="number" id="stock-amount" required min="1">
-                    <label for="stock-amount">Amount</label>
-                </div>
-                <div class="modal-actions">
-                    <button type="button" class="btn cancel-btn" id="close-stock-btn">Cancel</button>
-                    <button type="submit" class="btn primary-btn" style="padding: 10px 20px;">Confirm</button>
-                </div>
-            </form>
-        </div>
-    </div>
+        <!-- Floating Cart Button (shown on market page) -->
+        <button
+            class="cart-float-btn"
+            id="cart-float-btn"
+            onclick="openCartModal()"
+            style="
+                display: none;
+                align-items: center;
+                justify-content: center;
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                z-index: 500;
+            "
+        >
+            🛒
+            <span class="cart-badge" id="cart-float-badge">0</span>
+        </button>
 
-    <!-- Buy Modal -->
-    <div class="modal hidden" id="buy-modal">
-        <div class="modal-content" style="max-width: 400px;">
-            <h2 id="buy-modal-title">Buy Product</h2>
-            <form id="buy-form" onsubmit="return false;">
-                <input type="hidden" id="buy-prod-id">
-                <p style="margin-bottom: 10px;">Buying: <strong id="buy-prod-name"></strong></p>
-                <p style="margin-bottom: 15px;">From Seller: <strong id="buy-prod-seller" style="color: #ff9f43;"></strong></p>
-                <div class="input-group">
-                    <input type="number" id="buy-amount" min="1" required>
-                    <label for="buy-amount">Quantity to Buy</label>
-                </div>
-                <div style="display: flex; gap: 15px; margin-top: 20px;">
-                    <button type="submit" class="btn primary-btn" style="flex: 1; background: linear-gradient(135deg, #00b09b, #96c93d);">Confirm Buy</button>
-                    <button type="button" class="btn secondary-btn" id="close-buy-btn" style="flex: 1;">Cancel</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Link to JS -->
-    <script src="script.js"></script>
-</body>
+        <!-- Link to JS -->
+        <script src="script.js"></script>
+    </body>
 </html>
